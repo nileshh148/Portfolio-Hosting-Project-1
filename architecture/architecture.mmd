@@ -1,0 +1,12 @@
+flowchart LR
+    U[Website visitor] -->|HTTPS| CF[Amazon CloudFront distribution]
+    CF -->|OAC signed request| S3[Private Amazon S3 bucket]
+    S3 -->|HTML, CSS, JS and image objects| CF
+    CF -->|Cached HTTPS response| U
+
+    classDef user fill:#e8f1ff,stroke:#4776b8,color:#142b48
+    classDef edge fill:#fff2d8,stroke:#c58b2b,color:#49320d
+    classDef storage fill:#e6f5e9,stroke:#4c9560,color:#183b22
+    class U user
+    class CF edge
+    class S3 storage
